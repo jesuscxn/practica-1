@@ -1,46 +1,196 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Google Cloud Demo Day 2026</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@300;400;500&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
 </head>
+
 <body>
-    <header>
-        <div class="container">
+
+    <!-- Barra de clima y reloj -->
+    <div class="info-bar">
+        <div class="container info-bar-inner">
+            <div class="info-widget" id="weather-widget">
+                <span class="material-icons-outlined">cloud</span>
+                <span id="weather-text">Cargando clima...</span>
+            </div>
+            <div class="info-widget">
+                <span class="material-icons-outlined">schedule</span>
+                <span id="clock">--:--:--</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="glass">
+        <div class="container nav-container">
             <div class="logo">
-                <img src="https://www.gstatic.com/devrel-devsite/prod/v22100755567584d4127d4257/cloud/images/cloud-logo.svg" alt="Google Cloud Logo">
-                <h1>Cloud Demo Day 2026</h1>
+                <img src="https://www.gstatic.com/devrel-devsite/prod/v22100755567584d4127d4257/cloud/images/cloud-logo.svg"
+                    alt="Google Cloud Logo">
+                <span class="logo-text">Demo Day <span>2026</span></span>
             </div>
-            <div class="event-info">
-                <span class="date">{{ info.date }}</span>
-                <span class="location">{{ info.location }}</span>
-            </div>
+            <nav>
+                <a href="#noticias">Noticias</a>
+                <a href="#schedule">Programa</a>
+                <a href="https://cloud.google.com" target="_blank" class="btn-outline">Google Cloud ↗</a>
+            </nav>
         </div>
     </header>
 
-    <main class="container">
-        <section class="search-section">
-            <input type="text" id="searchInput" placeholder="Search talks, speakers, or categories...">
-        </section>
-
-        <section class="schedule">
-            <h2>Conference Schedule</h2>
-            <div id="eventList">
-                {% include 'partials/event_list.html' %}
+    <main>
+        <!-- Hero -->
+        <section class="hero">
+            <div class="container hero-container">
+                <div class="hero-content">
+                    <span class="badge">Evento Google Cloud</span>
+                    <h1>El Futuro de la Nube y la <span class="gradient-text">Innovación</span></h1>
+                    <p>Únete a un día inmersivo de aprendizaje, networking y las últimas tecnologías en IA Generativa,
+                        Kubernetes y Análisis de Datos.</p>
+                    <div class="hero-meta">
+                        <div class="meta-item">
+                            <span class="material-icons-outlined">event</span>
+                            <span>{{ info.date }}</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="material-icons-outlined">location_on</span>
+                            <span>{{ info.location }}</span>
+                        </div>
+                    </div>
+                    <div class="hero-actions">
+                        <a href="#schedule" class="btn-primary">Ver Programa</a>
+                        <a href="#search" class="btn-secondary">Buscar Sesiones</a>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-bg-shapes">
+                <div class="shape shape-1"></div>
+                <div class="shape shape-2"></div>
             </div>
         </section>
+
+        <div class="container">
+
+            <!-- Búsqueda -->
+            <section class="search-section" id="search">
+                <div class="search-wrapper">
+                    <span class="material-icons-outlined">search</span>
+                    <input type="text" id="searchInput" placeholder="Busca charlas, ponentes o categorías...">
+                </div>
+            </section>
+
+            <!-- Noticias -->
+            <section class="news-section" id="noticias">
+                <div class="section-header">
+                    <h2>Últimas Noticias</h2>
+                    <p>Lo más relevante del mundo tech hoy</p>
+                </div>
+                <div class="news-card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/GTA_VI_Lucia_Jason.jpg/1280px-GTA_VI_Lucia_Jason.jpg"
+                        alt="GTA 6 – Lucia y Jason, los protagonistas"
+                        onerror="this.src='https://staticdelivery.nexusmods.com/images/2528/126065088-1700674268.jpg'">
+                    <div class="news-content">
+                        <span class="news-tag">🎮 Videojuegos</span>
+                        <h3>GTA VI sale el 26 de mayo de 2026</h3>
+                        <p>
+                            Rockstar Games ha confirmado oficialmente que <strong>Grand Theft Auto VI</strong> llegará
+                            el
+                            <strong>26 de mayo de 2026</strong> a PlayStation 5 y Xbox Series X|S. La entrega más
+                            esperada de
+                            la historia introduce a <em>Lucia</em>, la primera protagonista femenina de la saga
+                            principal,
+                            junto a su compañero Jason, en un mundo abierto ambientado en Vice City y sus alrededores.
+                        </p>
+                        <div class="news-date">
+                            <span class="material-icons-outlined">calendar_today</span>
+                            Lanzamiento: 26 de mayo, 2026
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Programa -->
+            <section class="schedule" id="schedule">
+                <div class="section-header">
+                    <h2>Programa de la Conferencia</h2>
+                    <p>Explora nuestras sesiones cuidadosamente seleccionadas para el día.</p>
+                </div>
+                <div id="eventList">
+                    {% include 'partials/event_list.html' %}
+                </div>
+            </section>
+
+        </div>
     </main>
 
+    <!-- Footer -->
     <footer>
         <div class="container">
-            <p>&copy; 2026 Google Cloud Demo Day. This is a demo site.</p>
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <img src="https://www.gstatic.com/devrel-devsite/prod/v22100755567584d4127d4257/cloud/images/cloud-logo.svg"
+                        alt="Google Cloud Logo">
+                    <span>Cloud Demo Day</span>
+                </div>
+                <p>&copy; 2026 Google Cloud Demo Day. Sitio de demostración con diseño moderno.</p>
+            </div>
         </div>
     </footer>
 
     <script src="{{ url_for('static', filename='script.js') }}"></script>
+    <script>
+        // ─── Reloj ───
+        function updateClock() {
+            const now = new Date();
+            const h = String(now.getHours()).padStart(2, '0');
+            const m = String(now.getMinutes()).padStart(2, '0');
+            const s = String(now.getSeconds()).padStart(2, '0');
+            document.getElementById('clock').textContent = `${h}:${m}:${s}`;
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        // ─── Clima Ciudad Madero (Open-Meteo, sin API key) ───
+        async function loadWeather() {
+            try {
+                // Coordenadas de Ciudad Madero, Tamaulipas, México
+                const lat = 22.27;
+                const lon = -97.83;
+                const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current_weather=true&temperature_unit=celsius&windspeed_unit=kmh`;
+                const res = await fetch(url);
+                const data = await res.json();
+                const temp = data.current_weather.temperature;
+                const wind = data.current_weather.windspeed;
+
+                const wmoIcons = {
+                    0: 'wb_sunny', 1: 'wb_sunny', 2: 'partly_cloudy_day', 3: 'cloud',
+                    45: 'foggy', 48: 'foggy',
+                    51: 'grain', 53: 'grain', 55: 'grain',
+                    61: 'rainy', 63: 'rainy', 65: 'rainy',
+                    71: 'ac_unit', 73: 'ac_unit', 75: 'ac_unit',
+                    80: 'rainy', 81: 'rainy', 82: 'rainy',
+                    95: 'thunderstorm', 96: 'thunderstorm', 99: 'thunderstorm'
+                };
+                const code = data.current_weather.weathercode;
+                const icon = wmoIcons[code] || 'cloud';
+
+                document.getElementById('weather-widget').innerHTML = `
+                    <span class="material-icons-outlined">${icon}</span>
+                    <strong>Ciudad Madero</strong>&nbsp;${temp}°C · Viento ${wind} km/h
+                `;
+            } catch (e) {
+                document.getElementById('weather-widget').innerHTML =
+                    `<span class="material-icons-outlined">cloud_off</span> Sin conexión al clima`;
+            }
+        }
+        loadWeather();
+    </script>
 </body>
+
 </html>

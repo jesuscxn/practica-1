@@ -13,6 +13,7 @@
         <div class="speakers">
             {% for speaker in event.speakers %}
             <a href="{{ speaker.linkedin }}" target="_blank" class="speaker">
+                <span class="material-icons-outlined">account_circle</span>
                 <span class="speaker-name">{{ speaker.first_name }} {{ speaker.last_name }}</span>
             </a>
             {% endfor %}
